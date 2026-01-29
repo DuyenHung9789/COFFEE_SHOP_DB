@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial; }
+button { width: 100%; padding: 20px; font-size: 18px; margin: 5px 0; }
+</style>
+</head>
+<body>
+<h2>POS Coffee</h2>
+<button onclick="sell(1,25000)">Cà phê sữa đá</button>
+<button onclick="sell(2,27000)">Bạc xỉu</button>
+
+
+<script>
+const API = 'PASTE_API_URL_HERE';
+function sell(product_id, price){
+fetch(API,{
+method:'POST',
+body: JSON.stringify({
+user:'cashier1',
+items:[{product_id, qty:1, price}]
+})
+}).then(r=>r.json()).then(alert);
+}
+</script>
+</body>
+</html>
